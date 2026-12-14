@@ -10,6 +10,7 @@ export const TIER_KEYS = {
   starter:         'shared.tiers.starter',
   pro:             'shared.tiers.pro',
   business:        'shared.tiers.business',
+  founders_annual: 'shared.tiers.founders_annual',
   founding_member: 'shared.tiers.founding_member',
 } as const;
 

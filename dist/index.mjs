@@ -21,6 +21,7 @@ var TIER_KEYS = {
   starter: "shared.tiers.starter",
   pro: "shared.tiers.pro",
   business: "shared.tiers.business",
+  founders_annual: "shared.tiers.founders_annual",
   founding_member: "shared.tiers.founding_member"
 };
 var ADDON_KEYS = {
@@ -62,6 +63,7 @@ var TIER_AI_CREDITS_MONTHLY = {
   starter: 3e3,
   pro: 15e3,
   business: 4e4,
+  founders_annual: 2e4,
   founding_member: 25e3
 };
 var HATCHER_HOSTED_MODEL_RECOMMENDATIONS = [
@@ -869,6 +871,26 @@ var TIERS = {
     prioritySupport: true,
     maxPlugins: null
   },
+  founders_annual: {
+    key: "founders_annual",
+    name: "Founders Annual",
+    translationKey: TIER_KEYS.founders_annual,
+    usdPrice: 100,
+    includedAgents: 5,
+    aiCreditsMonthly: TIER_AI_CREDITS_MONTHLY.founders_annual,
+    messagesPerDay: 0,
+    searchesPerDay: 0,
+    cpuLimit: 4,
+    memoryMb: 6144,
+    storageMb: 51200,
+    autoSleep: false,
+    autoSleepMinutes: 0,
+    fileManager: true,
+    // included for all agents
+    fullLogs: true,
+    prioritySupport: true,
+    maxPlugins: null
+  },
   founding_member: {
     key: "founding_member",
     name: "Founding Member",
@@ -889,7 +911,7 @@ var TIERS = {
     maxPlugins: null
   }
 };
-var TIER_ORDER = ["free", "starter", "pro", "business", "founding_member"];
+var TIER_ORDER = ["free", "starter", "pro", "founders_annual", "business", "founding_member"];
 var FOUNDING_MEMBER_MAX_SLOTS = 20;
 function getTier(key) {
   const legacyMap = { basic: "starter", unlimited: "starter" };
@@ -916,6 +938,7 @@ var PLUGIN_LIMITS = {
   starter: null,
   pro: null,
   business: null,
+  founders_annual: null,
   founding_member: null
 };
 var BYOK_PROVIDERS = [

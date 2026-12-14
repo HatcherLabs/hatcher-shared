@@ -41,6 +41,7 @@ export const TIER_AI_CREDITS_MONTHLY: Record<UserTierKey, number> = {
   starter: 3000,
   pro: 15000,
   business: 40000,
+  founders_annual: 20000,
   founding_member: 25000,
 };
 
@@ -864,6 +865,25 @@ export const TIERS: Record<UserTierKey, TierConfig> = {
     prioritySupport: true,
     maxPlugins: null,
   },
+  founders_annual: {
+    key: 'founders_annual',
+    name: 'Founders Annual',
+    translationKey: TIER_KEYS.founders_annual,
+    usdPrice: 100,
+    includedAgents: 5,
+    aiCreditsMonthly: TIER_AI_CREDITS_MONTHLY.founders_annual,
+    messagesPerDay: 0,
+    searchesPerDay: 0,
+    cpuLimit: 4,
+    memoryMb: 6144,
+    storageMb: 51200,
+    autoSleep: false,
+    autoSleepMinutes: 0,
+    fileManager: true,       // included for all agents
+    fullLogs: true,
+    prioritySupport: true,
+    maxPlugins: null,
+  },
   founding_member: {
     key: 'founding_member',
     name: 'Founding Member',
@@ -885,7 +905,7 @@ export const TIERS: Record<UserTierKey, TierConfig> = {
   },
 };
 
-export const TIER_ORDER: UserTierKey[] = ['free', 'starter', 'pro', 'business', 'founding_member'];
+export const TIER_ORDER: UserTierKey[] = ['free', 'starter', 'pro', 'founders_annual', 'business', 'founding_member'];
 
 /** Absolute cap on Founding Member slots. Hard-coded here (not in the DB)
  *  so the limit ships with every release and can't be silently raised by
@@ -949,6 +969,7 @@ export const PLUGIN_LIMITS: Record<UserTierKey, number | null> = {
   starter: null,
   pro: null,
   business: null,
+  founders_annual: null,
   founding_member: null,
 };
 

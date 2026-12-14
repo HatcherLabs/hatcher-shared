@@ -279,7 +279,7 @@ export interface SkaleWalletInfo {
 
 // --- Subscription Tiers ---
 
-export type UserTierKey = 'free' | 'starter' | 'pro' | 'business' | 'founding_member';
+export type UserTierKey = 'free' | 'starter' | 'pro' | 'business' | 'founders_annual' | 'founding_member';
 
 export type AiCreditSource =
   | 'monthly_grant'

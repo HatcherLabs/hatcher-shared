@@ -262,7 +262,7 @@ interface SkaleWalletInfo {
     erc8004RegisteredAt: Date | string | null;
     erc8004IdentityContract: string;
 }
-type UserTierKey = 'free' | 'starter' | 'pro' | 'business' | 'founding_member';
+type UserTierKey = 'free' | 'starter' | 'pro' | 'business' | 'founders_annual' | 'founding_member';
 type AiCreditSource = 'monthly_grant' | 'upgrade_grant' | 'referral' | 'admin' | 'migration' | 'purchase_bonus';
 type AiCreditUsageKind = 'llm' | 'web_search' | 'research' | 'extract' | 'crawl' | 'embedding' | 'image_generation' | 'video_generation' | 'audio_generation' | 'speech' | 'other';
 type AiCreditReservationStatus = 'active' | 'finalized' | 'released' | 'expired';
@@ -685,6 +685,7 @@ declare const TIER_KEYS: {
     readonly starter: "shared.tiers.starter";
     readonly pro: "shared.tiers.pro";
     readonly business: "shared.tiers.business";
+    readonly founders_annual: "shared.tiers.founders_annual";
     readonly founding_member: "shared.tiers.founding_member";
 };
 type TierTranslationKey = (typeof TIER_KEYS)[keyof typeof TIER_KEYS];
